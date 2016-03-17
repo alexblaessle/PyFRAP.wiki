@@ -38,7 +38,7 @@ Anaconda brings most of the packages PyFRAP requires  , however some packages ne
 to be installed manually. 
 
 
-## Manual installation of necessary packages
+## Manual installation of necessary packages ##
 
 ### FiPy
 
