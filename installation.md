@@ -5,7 +5,7 @@
 PyFRAP is written in Python2.7. If you do not have a running Python installation yet, we highly recommend using *Ananconda*. 
 *Anaconda* is a Python distribution, bringing almost all packages that PyFRAP needs to run ( *PyQT*, *numpy*, *scipy* , *matplotlib* ,
 *colorama* ) in its default installation. Installation instructions on how to install all remaining necessary packages can be found 
-[Manual installation of necessary packages][] .  *Anaconda* can be downloaded for all three major OSs [here](https://www.continuum.io/downloads). 
+[Manual installation of necessary packages](#manual) .  *Anaconda* can be downloaded for all three major OSs [here](https://www.continuum.io/downloads). 
 
 [bla][MultiMarkdownOverview]
 
@@ -40,9 +40,9 @@ Anaconda brings most of the packages PyFRAP requires  , however some packages ne
 to be installed manually. 
 
 
-## Manual installation of necessary packages ##
+## Manual installation of necessary packages <a name="manual"></a>
 
-### Overview [MultiMarkdownOverview] ##
+
 
 ### FiPy
 
