@@ -94,7 +94,7 @@ created from the *.geo* file decribing your geometry.
 When finishing the mesh settings, PyFRAP will start to index all ROIs. That is, PyFRAP will figure out which pixels in the images and
 which nodes in the mesh are lying within the specified ROIs. This can take a few seconds, depending on how fine your mesh is.
 
-### Analysis seettings
+### Analysis
 
 PyFRAP offers a bunch of different ways how to analyze FRAP image data, such as
 
@@ -103,7 +103,47 @@ PyFRAP offers a bunch of different ways how to analyze FRAP image data, such as
 - Background substraction
 - Reduction onto quadrant (experimental!)
 
+![PyFRAPAnalysisSettings](img/analysisSettings.png "PyFRAP GUI analysis settings")
+
 We will soon publish an article here what all of these options mean in detail. 
 
+Pressing *Done* will launch the image analysis. Depending on the amount of images being analyzed and the number of manipluations applied,
+this can take up to a few minutes.
 
+### Simulation
+
+Now that we've analyzed the image data, we can simulate the same experiment. Again, finding the perfect settings of the simulation
+may take some time and requires experience and most of all knowledge of what you are measuring. You can set the following parameters:
+
+- Diffusion rate D (px^2/s)
+- Production (keep at 0.)
+- Degradation (keep at 0.)
+- Number of simulation steps (keep it roughly 5 times more than the number of images you have.) 
+- Time stepping (linear/logarithmic)
+- Application of initial conditions (Interpolation generally makes most sense)
+
+Pressing *Done* will launch the simulation. Depending on how fine your mesh is and how many steps you are doing, this can take again a few minutes.
+
+### Fitting
+
+When the simulation is done, we basically just have to bring data and simulation together. For this, we have a multitude of options, such as:
+
+- Name of fit (makes it easier to distinguish between results).
+- Optimization algorithm used.
+- Lower and upper bounds for diffusion, production and degradation.
+- Initial guess for all fitted parameters.
+- Which ROI to be used for fitting (generally we want to use the one that describes out bleached region best). 
+- Fit production/degradation?
+- Pin simulation and analysis results between 0 and 1?
+
+![PyFRAPFitSettings](img/fitoptions.png "PyFRAP GUI fit settings")
+
+Pressing *Done* will start the fitting. If you selected *fit pinned* the pinning dialog will open. If you selected the default ROIs
+earlier, the default options set in this dialog will lead to good results. However, again, experience and knowledge of your FRAP experiment
+is key to a successful FRAP analysis.
+
+If we are done with fitting, go to *Fitting --> Print Results* to get a output of your FRAP results. The parameter *DOptMu* 
+describes the rate of diffusion obtained from your PyFRAP analysis. Going to *Plot Fit* will result in a plot like this:
+
+![PyFRAPFitplot](img/fitPlotted.png  "PyFRAP GUI fit plot")
 
