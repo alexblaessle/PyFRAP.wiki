@@ -7,7 +7,7 @@ sample is getting exposed to a high-intensity pulse in subset ROI of the sample,
 this region. Over time, the fluorescence in the bleached ROI recovers, resulting in a recovery curve that can be exploited to 
 compute the rate of diffusion underlying this recovery.
 
-<!-- ![FRAP_explanation](img/frap.png "FRAP explanation") -->
+![FRAP_explanation](https://github.com/alexblaessle/PyFRAP/wiki/img/frap.png "FRAP explanation")
 
 ![PyFRAPAnalysisSettings](https://github.com/alexblaessle/PyFRAP/wiki/img/GUIhighlighted.png "PyFRAP GUI analysis settings")
 
