@@ -33,6 +33,6 @@ In this wiki we explain how to
 
 ## Help?
 
-Need help? Found a bug? Want to more about PyFRAP, FRAP? Don't hesitate to message [me](ablaessle@tue.mpg.de).
+Need help? Found a bug? Want to more about PyFRAP, FRAP? Don't hesitate to message <ablaessle@tue.mpg.de>.
 
 
