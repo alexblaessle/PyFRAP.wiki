@@ -9,8 +9,6 @@ compute the rate of diffusion underlying this recovery.
 
 ![FRAP_explanation](https://github.com/alexblaessle/PyFRAP/wiki/img/frap.png "FRAP explanation")
 
-![PyFRAPAnalysisSettings](https://github.com/alexblaessle/PyFRAP/wiki/img/GUIhighlighted.png "PyFRAP GUI analysis settings")
-
 ## What is PyFRAP?
 
 PyFRAP is a Python based FRAP analysis tool box including the following features:
