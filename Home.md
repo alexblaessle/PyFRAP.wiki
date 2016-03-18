@@ -9,7 +9,7 @@ compute the rate of diffusion underlying this recovery.
 
 <!-- ![FRAP_explanation](img/frap.png "FRAP explanation") -->
 
-![PyFRAPAnalysisSettings](img/analysisSettings.png "PyFRAP GUI analysis settings")
+![PyFRAPAnalysisSettings](https://github.com/alexblaessle/PyFRAP/wiki/img/GUIhighlighted.png "PyFRAP GUI analysis settings")
 
 ## What is PyFRAP?
 
