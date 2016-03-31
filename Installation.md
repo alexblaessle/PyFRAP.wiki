@@ -7,18 +7,6 @@ PyFRAP is written in Python2.7. If you do not have a running Python installation
 *colorama* ) in its default installation. Installation instructions on how to install all remaining necessary packages can be found 
 [here](#necessary) .  *Anaconda* can be downloaded for all three major OSs [here](https://www.continuum.io/downloads). 
 
-## Obtaining Gmsh  <a name="Gmsh"></a>
-
-PyFRAP relies heavily on [Gmsh](http://www.http://gmsh.info/) for its generation of finite element meshes that are used for PDE 
-simulations. If you have [*wget*](https://pypi.python.org/pypi/wget) installed, PyFRAP installation will automatically download 
-and install Gmsh. To install *wget*, type
-
-	pip install wget
-	
-or if you use the *Ananconda* distribution
-
-	conda install pywget
-	
 ## Obtaining PyFRAP <a name="PyFRAP"></a>
 
 Currently PyFRAP is available as a python package that can easily be downloaded by typing 
@@ -32,7 +20,36 @@ and installed via:
 We highly recommend installing with the *--user* option, since PyFRAP needs to read/write data files in the installation folder. 
 In some cases, this might lead to file permission issues. 
 
+### Installing external packages automatically
 
+PyFRAP installation can automatically download and install Gmsh and Fiji when executing *setup.py* and automatically link the two executables with
+PyFRAP. For this to work, you need to install [*wget*](https://pypi.python.org/pypi/wget). To install *wget*, type
+
+	pip install wget
+	
+or if you use the *Ananconda* distribution
+
+	conda install pywget
+
+#### Obtaining Gmsh   <a name="Gmsh"></a>
+
+PyFRAP relies heavily on [Gmsh](http://gmsh.info/) for its generation of finite element meshes that are used for PDE 
+simulations. If you want Gmsh to be installed automatically, expand your installation command by the *--gmsh* flag:
+
+	python setup.py install --user --gmsh
+
+#### Obtaining Fiji   <a name="Fiji"></a>
+
+[Fiji](http://www.fiji.sc/) is a image processing package wrapping *ImageJ* with tons of useful plugins and scripts. PyFRAP uses it 
+mostly to handle microscope image formats. If you want Fiji to be installed with PyFRAP automatically, expand your installation command by the *--gmsh* flag:
+
+	python setup.py install --user --fiji
+
+#### Want to know more?
+
+If you are interested about details of the `setup.py` and want to learn more about all the options, check out the PyFRAP `setup.py` 
+[API](http://pyfrap.readthedocs.org/en/latest/pyfrp.modules.html#module-pyfrp.modules.pyfrp_img_module) .
+	
 ## Manual installation of packages in custom build <a name="custom"></a>
 
 PyFRAP relies on a bunch of non-standard python packages. Here we describe how to install them for all three major OSs.
