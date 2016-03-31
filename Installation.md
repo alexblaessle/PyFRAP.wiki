@@ -48,7 +48,7 @@ mostly to handle microscope image formats. If you want Fiji to be installed with
 #### Want to know more?
 
 If you are interested about details of the `setup.py` and want to learn more about all the options, check out the PyFRAP `setup.py` 
-[API](http://pyfrap.readthedocs.org/en/latest/pyfrp.modules.html#module-pyfrp.modules.pyfrp_img_module) .
+[API](http://pyfrap.readthedocs.org/en/latest/pyfrp.modules.html#setup) .
 	
 ## Manual installation of packages in custom build <a name="custom"></a>
 
