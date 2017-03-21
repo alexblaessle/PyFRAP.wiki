@@ -2,29 +2,29 @@
 
 PyFRAP comes with various meshing methods and is able to make use of most of Gmsh's functionalities. The most important modules for this are
 
-* [pyfrp_gmsh_module](``pyfrp_gmsh_module``): Low-level Gmsh functionalities such as running Gmsh itself.
-* [pyfrp_gmsh_IO_module](``pyfrp_gmsh_IO_module``): I/O-module for reading/writing .geo/.stl files into PyFRAP.
-* [pyfrp_gmsh_geometry](``pyfrp_gmsh_geometry``): PyFRAP classes to describe/build Gmsh geometries, define fields etc.
+* [http://pyfrap.readthedocs.io/en/latest/pyfrp.modules.html#pyfrp-modules-pyfrp-gmsh-module-module](``pyfrp_gmsh_module``): Low-level Gmsh functionalities such as running Gmsh itself.
+* [http://pyfrap.readthedocs.io/en/latest/pyfrp.modules.html#pyfrp-modules-pyfrp-gmsh-io-module-module](``pyfrp_gmsh_IO_module``): I/O-module for reading/writing .geo/.stl files into PyFRAP.
+* [http://pyfrap.readthedocs.io/en/latest/pyfrp.modules.html#pyfrp-modules-pyfrp-gmsh-geometry-module](``pyfrp_gmsh_geometry``): PyFRAP classes to describe/build Gmsh geometries, define fields etc.
 
 Most of the functionalities of these modules are integrated in the following subclasses:
 
-* [pyfrp_pyfrp_mesh](``pyfrp_mesh``): Main mesh class. 
-* [pyfrp_pyfrp_ROI](``pyfrp_ROI``): Main ROI class. 
+* [http://pyfrap.readthedocs.io/en/latest/pyfrp.subclasses.html#pyfrp-subclasses-pyfrp-mesh-module](``pyfrp_mesh``): Main mesh class. 
+* [http://pyfrap.readthedocs.io/en/latest/pyfrp.subclasses.html#pyfrp-subclasses-pyfrp-roi-module](``pyfrp_ROI``): Main ROI class. 
 
 
 Here we describe some examples on how to make use of these functionalities.
 
 # The PyFRAP geometry
 
-The [pyfrp_gmsh_geometry.domain](``pyfrp_gmsh_geometry.domain``) class offers a versatile tool to edit and describe geometries that can then be passed to Gmsh for mesh generation.
+The [http://pyfrap.readthedocs.io/en/latest/pyfrp.modules.html#pyfrp.modules.pyfrp_gmsh_geometry.domain](``pyfrp_gmsh_geometry.domain``) class offers a versatile tool to edit and describe geometries that can then be passed to Gmsh for mesh generation.
 The ``domain`` is a mere canvas that we can draw on, saving all geometrical entities on it, such as 
 
-* [pyfrp_gmsh_geometry.vertex](Vertices/Points)
-* [pyfrp_gmsh_geometry.line](Lines)
-* [pyfrp_gmsh_geometry.arc](Arcs)
-* [pyfrp_gmsh_geometry.ruledSurface](Surfaces)
-* [pyfrp_gmsh_geometry.volume](Volume)
-* [pyfrp_gmsh_geometry.field](Fields)
+* [http://pyfrap.readthedocs.io/en/latest/pyfrp.modules.html#pyfrp.modules.pyfrp_gmsh_geometry.vertex](Vertices/Points)
+* [phttp://pyfrap.readthedocs.io/en/latest/pyfrp.modules.html#pyfrp.modules.pyfrp_gmsh_geometry.line](Lines)
+* [http://pyfrap.readthedocs.io/en/latest/pyfrp.modules.html#pyfrp.modules.pyfrp_gmsh_geometry.arc](Arcs)
+* [http://pyfrap.readthedocs.io/en/latest/pyfrp.modules.html#pyfrp.modules.pyfrp_gmsh_geometry.ruledSurface](Surfaces)
+* [http://pyfrap.readthedocs.io/en/latest/pyfrp.modules.html#pyfrp.modules.pyfrp_gmsh_geometry.volume](Volume)
+* [http://pyfrap.readthedocs.io/en/latest/pyfrp.modules.html#pyfrp.modules.pyfrp_gmsh_geometry.field](Fields)
 
 
 ## Building a simple geometry
@@ -67,6 +67,8 @@ and draw the complete canvas via
 
 to obtain
 
+
+
 ![simpleCircle](img/pyfrp_gmsh_geometry_addCircleByParameters.png "pyfrp_gmsh_geometry.addCircleByParameters")
 
 We can also simply call
@@ -75,6 +77,8 @@ We can also simply call
 ```python
 	d.addCircleByParameters([0,0],1,0,30.)
 ```
+
+See also [https://github.com/alexblaessle/PyFRAP/blob/master/examples/geometryAndMeshing/createCircularGeometry.py](this example.) 
 
 ### Creating a cylindrical geometry
 
@@ -97,8 +101,10 @@ A simple 3-dimensional geometry is a cylinder. To create a cylinder, simple type
 	d.draw()
 ```
 
-![simpleCylinder](img/pyfrp_gmsh_geometry_addCylinderBy.png "pyfrp_gmsh_geometry.addCylinderByParameters")
+![simpleCylinder](img/pyfrp_gmsh_geometry_addCylinderByParameters.png "pyfrp_gmsh_geometry.addCylinderByParameters")
 
+
+See also [https://github.com/alexblaessle/PyFRAP/blob/master/examples/geometryAndMeshing/createCylinderGeometry.py](this example.) 
 
 ## Reading/Writing .geo files into/out of PyFRAP geometries
 
@@ -179,6 +185,10 @@ We can use ``plotMesh`` to draw the mesh:
 
 ![sliceMerge](img/pyfrp_gmsh_geometry_sliceMerge.png "pyfrp_gmsh_IO_module.mergeMeshes")
 
+
+
+See also [https://github.com/alexblaessle/PyFRAP/blob/master/examples/geometryAndMeshing/mergedROIMesh.py](this example.) 
+
 ### Boundary layer mesh
 
 Here we describe how to generate two different boundary layer meshes:
@@ -223,6 +233,10 @@ We can plot the mesh via
 
 ![sliceBL](img/pyfrp_gmsh_geometry_sliceBL.png "pyfrp_mesh.addBoundaryLayerField")
 
+
+
+See also [https://github.com/alexblaessle/PyFRAP/blob/master/examples/geometryAndMeshing/sliceBL.py](this example.) 
+
 For the second version, we refine the mesh around the bleached region:
 
 ```python
@@ -234,7 +248,7 @@ For the second version, we refine the mesh around the bleached region:
 
 ![bleachedBL](img/pyfrp_gmsh_geometry_bleachedBL.png "pyfrp_mesh.addBoundaryLayerAroundROI")	
 
-
+See also [https://github.com/alexblaessle/PyFRAP/blob/master/examples/geometryAndMeshing/bleachedBL.py](this example.) 
 
 
 
