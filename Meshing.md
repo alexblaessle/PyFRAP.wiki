@@ -2,7 +2,7 @@
 
 PyFRAP comes with various meshing methods and is able to make use of most of Gmsh's functionalities. The most important modules for this are
 
-* [``pyfrp_gmsh_module``][http://pyfrap.readthedocs.io/en/latest/pyfrp.modules.html#pyfrp-modules-pyfrp-gmsh-module-module]: Low-level Gmsh functionalities such as running Gmsh itself.
+* [``pyfrp_gmsh_module``](http://pyfrap.readthedocs.io/en/latest/pyfrp.modules.html#pyfrp-modules-pyfrp-gmsh-module-module): Low-level Gmsh functionalities such as running Gmsh itself.
 * [``pyfrp_gmsh_IO_module``][http://pyfrap.readthedocs.io/en/latest/pyfrp.modules.html#pyfrp-modules-pyfrp-gmsh-io-module-module]: I/O-module for reading/writing .geo/.stl files into PyFRAP.
 * [``pyfrp_gmsh_geometry``][http://pyfrap.readthedocs.io/en/latest/pyfrp.modules.html#pyfrp-modules-pyfrp-gmsh-geometry-module]: PyFRAP classes to describe/build Gmsh geometries, define fields etc.
 
