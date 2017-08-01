@@ -1,6 +1,6 @@
 # Installation
 
-## Obtaining Python 
+## Obtaining Python <a name="Python"></a>
 
 PyFRAP is written in Python2.7. If you do not have a running Python installation yet, we highly recommend using *Ananconda*. 
 *Anaconda* is a Python distribution, bringing almost all packages that PyFRAP needs to run ( *PyQT*, *numpy*, *scipy* , *matplotlib* ,
@@ -9,11 +9,64 @@ PyFRAP is written in Python2.7. If you do not have a running Python installation
 
 ## Obtaining PyFRAP <a name="PyFRAP"></a>
 
-Currently PyFRAP is available as a python package that can easily be downloaded by typing 
+If you have *git* installed, you can download PyFRAP via:
 
 	git clone https://github.com/alexblaessle/PyFRAP
 	
-and installed via:
+You can also download PyFRAP using [this link](https://github.com/alexblaessle/PyFRAP/archive/master.zip) (You will need to unzip the file).
+
+---
+
+## Installing PyFRAP (short version)
+
+We provide an installation script for PyFRAP for each of the three major operating systems (OSX, Windows, Linux). This section describes how to 
+install PyFRAP using these scripts. This assumes that your computer does not have any specific python installations running. Moreover, it will automatically
+download Fiji and Gmsh. Note that the installation can take a while depending on the download speed of Gmsh and Fiji.
+
+### Linux
+
+This describes how to install PyFRAP on Debian-based operating systems such as Ubuntu. Linux generally already comes with a Python installation so it is not 
+necessary to install Anaconda. The following instructions only work with a native Python installation.
+
+1. Download PyFRAP as described [here](#PyFRAP).
+2. Open a terminal and navigate to the folder containing PyFRAP.
+3. Type
+	sudo ./install_linux.sh
+4. Type
+	./runPyFRAP.sh
+	
+### OSX
+
+Even though OSX comes with a Python installation, we highly recommend using Anaconda instead. The following instructions only work with Anaconda. 
+
+1. Install Anaconda as described [here](#Python).
+2. Download PyFRAP as described [here](#PyFRAP).
+3. In Finder, navigate to your PyFRAP folder.
+4. Double-click on *install_osx.command*.
+5. Run PyFRAP by double-clicking *runPyFRAP.command*.
+
+### Windows
+
+1. Install Anaconda as described [here](#Python).
+2. Download PyFRAP as described [here](#PyFRAP).
+3. In explorer, navigate to your PyFRAP folder.
+4. Double-click on *install_win.bat*.
+5. Add gmsh to your PATH:
+	- In explorer,  right click on *This PC* and select *Properties*.
+	- Click on *Advanced system settings*.
+	- Click on *Environment Variables*.
+	- Click on the upper *Edit* button.
+	- Append the *;FolderContainingPyFRAP\pyfrp\executables\gmsh*.
+	- Click *Apply*.
+5. Run PyFRAP by double-clicking *runPyFRAP.bat*.
+6. Go to settings and adjust the path to gmsh  (*FolderContainingPyFRAP\pyfrp\executables\gmsh\gmsh.exe*).
+7. Go to settings and adjust the path to Fiji  (*FolderContainingPyFRAP\pyfrp\executables\gmsh\gmsh.exe*).
+
+---
+
+## Installing PyFRAP (long version)
+
+If you have *setuptools* installed, you can install PyFRAP via:
 
 	python setup.py install --user
 	
