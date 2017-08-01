@@ -32,12 +32,15 @@ necessary to install Anaconda. The following instructions only work with a nativ
 2. Open a terminal and navigate to the folder containing PyFRAP.
 3. Type
 
-	sudo ./install_linux.sh
-	
+```bash
+sudo ./install_linux.sh
+```
+
 4. Type
 
-	./runPyFRAP.sh
-	
+```bash
+./runPyFRAP.sh
+```	
 	
 ### OSX
 
