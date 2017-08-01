@@ -33,9 +33,11 @@ necessary to install Anaconda. The following instructions only work with a nativ
 3. Type
 
 	sudo ./install_linux.sh
+	
 4. Type
 
 	./runPyFRAP.sh
+	
 	
 ### OSX
 
