@@ -3,7 +3,7 @@
 ## What is FRAP?
 
 Fluorescence Recovery After Photobleaching (FRAP) is a microscopy-based technique for measuring protein mobility. A fluorescent
-sample is getting exposed to a high-intensity pulse in subset ROI of the sample, destroying the fluorescence of the molecules within
+sample is getting exposed to a high-intensity pulse in subset ROI of the sample, bleaching the fluorescence of the molecules within
 this region. Over time, the fluorescence in the bleached ROI recovers, resulting in a recovery curve that can be exploited to 
 compute the rate of diffusion underlying this recovery.
 
@@ -33,6 +33,8 @@ In this wiki we explain how to
 
 ## Help?
 
-Need help? Found a bug? Want to more about PyFRAP, FRAP? Don't hesitate to message <ablaessle@tue.mpg.de>.
+Need help? Found a bug? Want to more about PyFRAP, FRAP? Don't hesitate to message <ablaessle@tue.mpg.de> or use the [issue tracking system](https://github.com/alexblaessle/PyFRAP/issues).
+
+
 
 

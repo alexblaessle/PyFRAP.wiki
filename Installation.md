@@ -17,7 +17,7 @@ You can also download PyFRAP using [this link](https://github.com/alexblaessle/P
 
 ---
 
-## Installing PyFRAP (short version)
+## Installing PyFRAP (short version) <a name="short"></a>
 
 We provide an installation script for PyFRAP for each of the three major operating systems (OSX, Windows, Linux). This section describes how to 
 install PyFRAP using these scripts. This assumes that your computer does not have any specific python installations running. Moreover, it will automatically
@@ -49,12 +49,12 @@ Even though OSX comes with a Python installation, we highly recommend using Anac
 1. Install Anaconda as described [here](#Python).
 2. Download PyFRAP as described [here](#PyFRAP).
 3. In Finder, navigate to your PyFRAP folder.
-4. Double-click on *install_osx.command*.
-5. Run PyFRAP by double-clicking *runPyFRAP.command*.
+4. Double-click on *install_osx.command* (you might need to press *Control* meanwhile, see [here](https://support.apple.com/kb/ph18657?locale=en_US)).
+5. Run PyFRAP by double-clicking *runPyFRAP.command* (you might need to press *Control* meanwhile, see [here](https://support.apple.com/kb/ph18657?locale=en_US)).
 
 ### Windows
 
-1. Install Anaconda as described [here](#Python).
+1. Install Anaconda as described [here](#Python) (in the Advanced Installation Options, check the *Add Anaconda to my PATH environment variable* option).
 2. Download PyFRAP as described [here](#PyFRAP).
 3. In explorer, navigate to your PyFRAP folder.
 4. Double-click on *install_win.bat*.
@@ -63,7 +63,7 @@ Even though OSX comes with a Python installation, we highly recommend using Anac
 	- Click on *Advanced system settings*.
 	- Click on *Environment Variables*.
 	- Click on the upper *Edit* button.
-	- Append the *;FolderContainingPyFRAP\pyfrp\executables\gmsh*.
+	- Append the *;***FolderContainingPyFRAP***\pyfrp\executables\gmsh*.
 	- Click *Apply*.
 5. Run PyFRAP by double-clicking *runPyFRAP.bat*.
 6. Go to settings and adjust the path to gmsh  (*FolderContainingPyFRAP\pyfrp\executables\gmsh\gmsh.exe*).
