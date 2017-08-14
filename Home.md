@@ -27,9 +27,11 @@ PyFRAP is a Python based FRAP analysis tool box including the following features
 
 In this wiki we explain how to
 
-- properly [install](https://github.com/alexblaessle/PyFRAP/wiki/Installation) PyFRAP, 
-- Analyze your [first](https://github.com/alexblaessle/PyFRAP/wiki/FirstSteps) FRAP experiment with PyFRAP
-- Use the PyFRAP package for scripting and running in the [command line](https://github.com/alexblaessle/PyFRAP/wiki/Scripting)
+- Properly [install](https://github.com/alexblaessle/PyFRAP/wiki/Installation) PyFRAP, 
+- Analyze your [first](https://github.com/alexblaessle/PyFRAP/wiki/FirstSteps) FRAP experiments with the PyFRAP GUI,
+- Use the PyFRAP package for scripting and running in the [command line](https://github.com/alexblaessle/PyFRAP/wiki/Scripting),
+- Use PyFRAP's ROI definition tool to define arbitrary [ROIs](https://github.com/alexblaessle/PyFRAP/wiki/ROI),
+- Use PyFRAP's meshing capabilities to optimize your tetrahedral [mesh](https://github.com/alexblaessle/PyFRAP/wiki/Meshing) to obtain optimal simulation results and construct geometries in PyFRAP. 
 
 ## Help?
 

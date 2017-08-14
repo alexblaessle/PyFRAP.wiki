@@ -6,12 +6,44 @@ and its capabilities, check out the ``ROI`` API [here](http://pyfrap.readthedocs
 
 ## Different ROIs available
 
+PyFRAP allows the user to define an arbitrary number of ROIs. There are different ROI types available:
+
+- Circular
+- Rectangular
+- Polygonal
+
+These shapes refer to the plane in which your experiment is conducted (by default the x-y-plane).
+Each ROI can be either finite or infinte in the remaining direction (by default z). 
+
+Moreover, you can combine multiple ROIs be either adding or substracting different ROIs.
 
 ## The default ROIs  <a name="defaultROIs"></a>
 
+PyFRAP offers the quick creation of a default set of ROIs that were found optimal for FRAP experiments in radial geometries. The default set contains the following ROIs:
+
+- All: ROI covering all pixels and mesh nodes. 
+- All Square: ROI covering all pixels and mesh nodes inside bleached region. 
+- All Out: ROI covering all pixels and mesh nodes outside bleached region. 
+- Slice: ROI covering all pixels and mesh nodes inside recorded field of view.  This ROI is the *master* ROI by default, see also [here](#master)
+- Slice rim: ROI covering all pixels that are not used for rim concentration computation. 
+- Rim: ROI covering all pixels that are used for rim concentration computation.
+- Bleached Square: ROI covering all pixels and mesh nodes inside bleached region and imaging slice.
+- Out: ROI covering all pixels and mesh nodes outside bleached region but inside imaging slice.
+
+PyFRAP also offers to create a minimal set of ROIs, that is, only *Slice*, *Bleached Square*, *Slice rim* and *Rim*. All ROI options including various ROI creation wizards 
+and an ROI manager can be found in the GUI under *Embryo -> ROIs*.
+
 ## What is saved in a ROI?
 
-## The master ROI 
+ROIs mainly ontain:
+
+- Image coordinates lying inside the ROI.
+- Mesh nodes lying inside the ROI.
+- Mean image intensities inside the ROI.
+- Mean simulation intensities inside the ROI.
+- Parameters describing ROI geometry.
+
+## The master ROI <a name="master"></a>
 
 The master ROI is a special ROI in PyFRAP necessary to tell PyFRAP what is actual recorded data and what is "made up" values through rim approximation. Thus generally
 one selects the ROI describing the actual region of imaging. 
