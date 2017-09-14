@@ -21,7 +21,7 @@ Note that in the latter method PyFRAP's stdout might get redirected to the pytho
 The PyFRAP GUI is a graphical user interface wrapping most of PyFRAP's features. If you launch PyFRAP for the first time, the GUI 
 can be slightly overwhelming. Here we explain the key aspects of the GUI:
 
-![PyFRAPGUI](img/firstSteps/GUIhighlighted.png "PyFRAP GUI highlighted")
+![PyFRAPGUI](img/firstSteps/00_GUIhighlighted.png "PyFRAP GUI highlighted")
 	
 The PyFRAP GUI can be divided into 4 main parts:
 
@@ -133,7 +133,7 @@ presets, but is not limited to these. For custom geometries and more fancy geome
 
 ### Step 4.1: Select Geometry
 
-![Select Geometry](img/firstSteps/04_selectGeo.png "Select Geometry")
+![Select Geometry](img/firstSteps/04_selectGeometry.png "Select Geometry")
 
 A new dialog pops up and lets you select between different geometry presets. Since the sample dataset was conducted in a zebrafish embryo at dome stage, we choose the *zebraFishDomeStage*. 
 
@@ -164,7 +164,7 @@ please refer to the [ROIs](https://github.com/alexblaessle/PyFRAP/wiki/ROI) sect
 
 After you have created the embryo's geometry, a new dialog will pop up presenting you with three options of ROI creation. 
 
-![ROIWizard](img/firsSteps/ROIWizard.png "ROIWizardSelector.")
+![ROIWizard](img/firstSteps/06_selectROIWizard.png "ROIWizardSelector.")
 
 The three options are
 
@@ -176,7 +176,7 @@ Please refer to the  [ROIs](https://github.com/alexblaessle/PyFRAP/wiki/ROI) sec
 
 For now, we choose *Use default ROIs*. This opens a new dialog showing the first post-bleach image of our dataset. 
 
-![defaultROIs](img/firsSteps/07_defaultROIs.png "Users can create ROIs by selecting center and radius of embryo.")
+![defaultROIs](img/firstSteps/07_defaultROIs.png "Users can create ROIs by selecting center and radius of embryo.")
 
 By left-clicking on the image we can select a
 center of a circle. Another left-click will define the radius of the circle. Right-clicking will undo the previous step. One can then fine tune the selection by changing
@@ -196,7 +196,7 @@ After we are done with selecting our ROIs, the geometry dialog pops up again and
 the radius and center of the *Slice* ROI defines the overall geometry. Thus, we need to adjust both parameters. For this geometry, PyFRAP lets the user to grab the specific values
 from the previously defined ROIs.
 
-![grabFromROI](img/firsSteps/08_grabFromROI.png "Users can grab geometry parameters directly from ROIs.")
+![grabFromROI](img/firstSteps/08_grabFromROI.png "Users can grab geometry parameters directly from ROIs.")
 
 By clicking on *Grab from ROI* and selecting *Slice* we  tell PyFRAP to use the center and radius of the *Slice* for the computation of the overall geometry.
 
@@ -206,7 +206,7 @@ The next step is generating a mesh. Meshes are necessary to discretize the 3-dim
 carried out later. Choosing the right mesh size and properties is not straight-forward and will require experience. 
 
 
-![meshSettings](img/firsSteps/09_meshSettings.png "Mesh settings.")
+![meshSettings](img/firstSteps/09_meshSettings.png "Mesh settings.")
 
 For now we choose a mesh element size of 13. This should be dense enough to approximate the FRAP experiment good enough while keeping the mesh at a reasonable size.
 
