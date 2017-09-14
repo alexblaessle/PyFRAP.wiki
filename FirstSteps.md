@@ -38,7 +38,7 @@ The PyFRAP GUI can be divided into 4 main parts:
 
 Analyzing FRAP data with PyFRAP is straight forward, however requires the user to follow an exact work flow. Here we go through a standard 
 work flow using a sample dataset of an experiment with injected Squint-GFP mRNA in a living zebrafish embryo. The dataset can be obtained from [here][testlink].
-Download the test dataset and unzip it to the location of your preference.
+Download the test dataset and unzip it to the location of your preference. Make sure that you do not have any spaces in the filepath.
 
 ## Step 0: Know your data
 
@@ -282,6 +282,9 @@ production and diffusion. Thus we select both *Slice* and *Bleached Square* for 
 When both ROIs are added, we also need to tell PyFRAP which reaction kinetics it should consider. Since the Squint-GFP molecules are constantly produced from injected mRNA, we will select
 *Fit Production*. Also, we select *Equalization* and *Fit Pinned* to account for an immobile fraction. It is good to try out different initial guesses for *D* to avoid getting stuck in 
 local minima during optimization, but for now we leave *x0(D) = 10*. 
+
+Moreover, we know that the degradation rate of Squint is roughly *0.0001 1/s* (Mueller, 2012). We can enter this information in the field *x0(degr)*. Since we did not select *Fit Degradation*, this value
+will be kept fix during the fitting progess.
 
 For the optimization method we choose *Contrained Nelder-Mead*. 
 
