@@ -183,7 +183,7 @@ We can use ``plotMesh`` to draw the mesh:
 	emb.simulation.mesh.plotMesh()
 ```
 
-![sliceMerge](img/pyfrp_gmsh_geometry_sliceMerge.png "pyfrp_gmsh_IO_module.mergeMeshes")
+![sliceMerge](img/meshing/pyfrp_gmsh_geometry_sliceMerge.png "pyfrp_gmsh_IO_module.mergeMeshes")
 
 
 
@@ -231,7 +231,7 @@ We can plot the mesh via
 	emb.simulation.mesh.plotMesh()
 ```
 
-![sliceBL](img/pyfrp_gmsh_geometry_sliceBL.png "pyfrp_mesh.addBoundaryLayerField")
+![sliceBL](img/meshing/pyfrp_gmsh_geometry_sliceBL.png "pyfrp_mesh.addBoundaryLayerField")
 
 
 
@@ -246,7 +246,7 @@ For the second version, we refine the mesh around the bleached region:
 					fixSurfaces=False,debug=False,volSizePx=35.,volSizeLayer=10.,thickness=20.,cleanUp=True,faces=['x','y'])	
 ```	
 
-![bleachedBL](img/pyfrp_gmsh_geometry_bleachedBL.png "pyfrp_mesh.addBoundaryLayerAroundROI")	
+![bleachedBL](img/meshing/pyfrp_gmsh_geometry_bleachedBL.png "pyfrp_mesh.addBoundaryLayerAroundROI")	
 
 See also [this example.](https://github.com/alexblaessle/PyFRAP/blob/master/examples/geometryAndMeshing/bleachedBL.py)
 

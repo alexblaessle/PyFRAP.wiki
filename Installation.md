@@ -21,7 +21,8 @@ You can also download PyFRAP using [this link](https://github.com/alexblaessle/P
 
 We provide an installation script for PyFRAP for each of the three major operating systems (OSX, Windows, Linux). This section describes how to 
 install PyFRAP using these scripts. This assumes that your computer does not have any specific python installations running. Moreover, it will automatically
-download Fiji and Gmsh. Note that the installation can take a while depending on the download speed of Gmsh and Fiji.
+download Fiji and Gmsh. Note that the installation can take a while depending on the download speed of Gmsh and Fiji. Also note that to make use of some of 
+PyFRAP's meshing functionalities, you need to install and link openscad. For Linux users, openscad already gets installed using the following script.
 
 ### Linux
 
@@ -52,6 +53,11 @@ Even though OSX comes with a Python installation, we highly recommend using Anac
 4. Double-click on *install_osx.command* (you might need to press *Control* meanwhile, see [here](https://support.apple.com/kb/ph18657?locale=en_US)).
 5. Run PyFRAP by double-clicking *runPyFRAP.command* (you might need to press *Control* meanwhile, see [here](https://support.apple.com/kb/ph18657?locale=en_US)).
 
+Optional: If you want to use some of PyFRAP's more complicated meshing options, you will need to install openscad. 
+
+6. Download and install openscad from [here](http://www.openscad.org/downloads.html).
+7. In PyFRAP, go to settings and adjust the path (*FolderContainingPyFRAP\pyfrp\executables\openscad\openscad.app*).
+
 ### Windows
 
 1. Install Anaconda as described [here](#Python) (in the Advanced Installation Options, check the *Add Anaconda to my PATH environment variable* option).
@@ -67,7 +73,12 @@ Even though OSX comes with a Python installation, we highly recommend using Anac
 	- Click *Apply*.
 5. Run PyFRAP by double-clicking *runPyFRAP.bat*.
 6. Go to settings and adjust the path to gmsh  (*FolderContainingPyFRAP\pyfrp\executables\gmsh\gmsh.exe*).
-7. Go to settings and adjust the path to Fiji  (*FolderContainingPyFRAP\pyfrp\executables\gmsh\gmsh.exe*).
+7. Go to settings and adjust the path to Fiji  (*FolderContainingPyFRAP\pyfrp\executables\Fiji\ImageJ.exe*).
+
+Optional: If you want to use some of PyFRAP's more complicated meshing options, you will need to install openscad. 
+
+8. Download and install openscad from [here](http://www.openscad.org/downloads.html).
+9. In PyFRAP, go to settings and adjust the path (*FolderContainingPyFRAP\pyfrp\executables\openscad\openscad.exe*).
 
 ---
 
@@ -106,6 +117,8 @@ mostly to handle microscope image formats. If you want Fiji to be installed with
 	python setup.py install --user --fiji
 
 #### Want to know more?
+
+
 
 If you are interested about details of the `setup.py` and want to learn more about all the options, check out the PyFRAP `setup.py` 
 [API](http://pyfrap.readthedocs.org/en/latest/setup.html) .
