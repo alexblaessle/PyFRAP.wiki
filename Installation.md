@@ -1,19 +1,20 @@
 # Installation
 
-## Obtaining Python <a name="Python"></a>
+Here we explain how to install PyFRAP and all required software. For PyFRAP to run, you need the following ingredients:
 
-PyFRAP is written in Python2.7. If you do not have a running Python installation yet, we highly recommend using *Ananconda*. 
-*Anaconda* is a Python distribution, bringing almost all packages that PyFRAP needs to run ( *PyQT*, *numpy*, *scipy* , *matplotlib* ,
-*colorama* ) in its default installation. Installation instructions on how to install all remaining necessary packages can be found 
-[here](#necessary) .  *Anaconda* can be downloaded for all three major OSs [here](https://www.continuum.io/downloads). 
+1. A Python (Version 2.7) installation with all required packages installed
+2. Gmsh
+3. Fiji
+4. PyFRAP
 
-## Obtaining PyFRAP <a name="PyFRAP"></a>
+PyFRAP can be installed in multiple ways depending on the user's needs. Here we provide two ways of installing PyFRAP for all three major operation systems (Windows, OSX, Linux):
 
-If you have *git* installed, you can download PyFRAP via:
+- A [quick and easy installation guide](#short) using installation scripts and the Anaconda Python distribution. These instructions are aimed at users with little knowledge about Python and 
+  command line terminals. Using this guide you will automatically have installed all 4 previously mentioned ingredients to run PyFRAP.
+- A detailed description on how to install all packages [manually](#long). These instructions are suitable for users who are familiar with Python and probably already have a working Python installation
+  running. 
 
-	git clone https://github.com/alexblaessle/PyFRAP
-	
-You can also download PyFRAP using [this link](https://github.com/alexblaessle/PyFRAP/archive/master.zip) (You will need to unzip the file).
+In general we recommend using PyFRAP with Ubuntu Linux. 
 
 ---
 
@@ -47,11 +48,11 @@ sudo ./install_linux.sh
 
 Even though OSX comes with a Python installation, we highly recommend using Anaconda instead. The following instructions only work with Anaconda. 
 
-1. Install Anaconda as described [here](#Python).
-2. Download PyFRAP as described [here](#PyFRAP).
+1. Install Anaconda (Python version 2.7) as described [here](#Python).
+2. [Download](https://github.com/alexblaessle/PyFRAP/archive/master.zip) and unzip PyFRAP to your computer.
 3. In Finder, navigate to your PyFRAP folder.
-4. Double-click on *install_osx.command* (you might need to press *Control* meanwhile, see [here](https://support.apple.com/kb/ph18657?locale=en_US)).
-5. Run PyFRAP by double-clicking *runPyFRAP.command* (you might need to press *Control* meanwhile, see [here](https://support.apple.com/kb/ph18657?locale=en_US)).
+4. Double-click on *install_osx.command* (you might need to press *Control* meanwhile, or *allow apps from anywhere*, see [here](https://support.apple.com/kb/ph18657?locale=en_US)).
+5. Run PyFRAP by double-clicking *runPyFRAP.command* (you might need to press *Control* meanwhile, or *allow apps from anywhere*, see [here](https://support.apple.com/kb/ph18657?locale=en_US)).
 
 Optional: If you want to use some of PyFRAP's more complicated meshing options, you will need to install openscad. 
 
@@ -60,29 +61,55 @@ Optional: If you want to use some of PyFRAP's more complicated meshing options, 
 
 ### Windows
 
-1. Install Anaconda as described [here](#Python) (in the Advanced Installation Options, check the *Add Anaconda to my PATH environment variable* option).
-2. Download PyFRAP as described [here](#PyFRAP).
+1. Install Anaconda (Python version 2.7) as described [here](#Python) (in the Advanced Installation Options, check the *Add Anaconda to my PATH environment variable* option).
+2. [Download](https://github.com/alexblaessle/PyFRAP/archive/master.zip) and unzip PyFRAP to your computer.
 3. In explorer, navigate to your PyFRAP folder.
 4. Double-click on *install_win.bat*.
-5. Add gmsh to your PATH:
+5. Copy gmsh to your Anaconda Scripts folder
+	- Find your Anaconda installation directory (You can use the Windows find function and search for *python.exe*. Most of the time it is located in *C:\Users\YourUserName\AppData\Local\Continuum\Anaconda*)
+	- At the same time, in your PyFRAP installation directory, navigate to *FolderContainingPyFRAP\pyfrp\executables\gmsh\* (where *FolderContainingPyFRAP* is your PyFRAP installation directory).
+	- Copy *gmsh.exe* to the Scripts folder in the Anaconda installation folder.
+6. Add gmsh to your PATH:
 	- In explorer,  right click on *This PC* and select *Properties*.
 	- Click on *Advanced system settings*.
 	- Click on *Environment Variables*.
 	- Click on the upper *Edit* button.
-	- Append the *;***FolderContainingPyFRAP***\pyfrp\executables\gmsh*.
-	- Click *Apply*.
-5. Run PyFRAP by double-clicking *runPyFRAP.bat*.
-6. Go to settings and adjust the path to gmsh  (*FolderContainingPyFRAP\pyfrp\executables\gmsh\gmsh.exe*).
-7. Go to settings and adjust the path to Fiji  (*FolderContainingPyFRAP\pyfrp\executables\Fiji\ImageJ.exe*).
-
+	- Append the *;***FolderContainingPyFRAP***\pyfrp\executables\gmsh*  (where *FolderContainingPyFRAP* is your PyFRAP installation directory).
+	- Click *OK* and then *Apply*.
+7. Run PyFRAP by double-clicking *runPyFRAP.bat*.
+8. Go to settings and adjust the path to gmsh.
+	- In PyFRAP, go to *Settings ->  Set Gmsh Path -> Change*
+	- Select *gmsh.exe* which should be located in *FolderContainingPyFRAP\pyfrp\executables\gmsh\gmsh.exe*
+	- Click *Done*
+9. Go to settings and adjust the path to Fiji.
+	- In PyFRAP, go to *Settings ->  Set Fiji Path -> Change*
+	- Select *ImageJ.exe* which should be located in *FolderContainingPyFRAP\pyfrp\executables\Fiji\ImageJ.exe*
+	- Click *Done*
+	
 Optional: If you want to use some of PyFRAP's more complicated meshing options, you will need to install openscad. 
 
-8. Download and install openscad from [here](http://www.openscad.org/downloads.html).
-9. In PyFRAP, go to settings and adjust the path (*FolderContainingPyFRAP\pyfrp\executables\openscad\openscad.exe*).
+10. Download and install openscad from [here](http://www.openscad.org/downloads.html).
+11. In PyFRAP, go to settings and adjust the path (*FolderContainingPyFRAP\pyfrp\executables\openscad\openscad.exe*).
 
 ---
 
-## Installing PyFRAP (long version)
+## Obtaining Anaconda <a name="Python"></a>
+
+PyFRAP is written in Python2.7. If you do not have a running Python installation yet, we highly recommend using *Ananconda*. 
+*Anaconda* is a Python distribution, bringing almost all packages that PyFRAP needs to run ( *PyQT*, *numpy*, *scipy* , *matplotlib* ,
+*colorama* ) in its default installation. *Anaconda* can be downloaded for all three major OSs [here](https://www.continuum.io/downloads). 
+
+## Obtaining PyFRAP <a name="PyFRAP"></a>
+
+If you have *git* installed, you can download PyFRAP via:
+
+	git clone https://github.com/alexblaessle/PyFRAP
+	
+You can also download PyFRAP using [this link](https://github.com/alexblaessle/PyFRAP/archive/master.zip) (You will need to unzip the file).
+
+---
+
+## Installing PyFRAP (long version) <a name="long"></a>
 
 If you have *setuptools* installed, you can install PyFRAP via:
 
@@ -117,8 +144,6 @@ mostly to handle microscope image formats. If you want Fiji to be installed with
 	python setup.py install --user --fiji
 
 #### Want to know more?
-
-
 
 If you are interested about details of the `setup.py` and want to learn more about all the options, check out the PyFRAP `setup.py` 
 [API](http://pyfrap.readthedocs.org/en/latest/setup.html) .
