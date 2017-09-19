@@ -36,8 +36,14 @@ The PyFRAP GUI can be divided into 4 main parts:
 
 # Analyzing a FRAP dataset with PyFRAP <a name="analyze"></a>
 
-Analyzing FRAP data with PyFRAP is straight forward, however requires the user to follow an exact work flow. Here we go through a standard 
-work flow using a sample dataset of an experiment with injected Squint-GFP mRNA in a living zebrafish embryo. The dataset can be obtained from [here][testlink].
+Analyzing FRAP data with PyFRAP is straight forward, however requires the user to follow an exact work flow. The PyFRAP standard work flow can be summarized in the following steps:
+
+1. Setup project: Create the necessary PyFRAP data structure, tell PyFRAP where the image data is located and all important parameters of the experiment.
+2. Image analysis: Analyze the image data.
+3. Simulation: Peform a reference simulation of the FRAP experiment.
+4. Fitting: Fit the reference simulation by scaling to the analyzed image data.
+
+Here we go through a standard work flow using a sample dataset of an experiment with injected Squint-GFP mRNA in a living zebrafish embryo. The dataset can be obtained from [here][testlink].
 Download the test dataset and unzip it to the location of your preference. Make sure that you do not have any spaces in the filepath.
 
 ## Step 0: Know your data
@@ -95,13 +101,14 @@ The dialog has the following fields:
 - Data Folder: This is the location to your data, e.g. the folder containing your *.czi* files. Click on *Change* to navigate there.
 - Destination Folder: PyFRAP will automatically create a folder structure in a given folder. By default, it will use the same folder as *Data Folder* for it. For now, we do not change this.
 - nChannel: The channel of interest. If you recorded multiple channels in your *.czi* file, select the correct one. For now, we leave it at *1*.
-- Create Embryo: Create an embryo object on the fly? We leave this one checked.
+- Create Embryo: Create an embryo object on the fly? We leave this one checked. This option is only useful for bigger projects launched from scripts.
 - Recover identifiers, Bleach identifiers, Pre identifiers: You need to tell PyFRAP how it is supposed to distinguish between the recovery data, the bleaching data 
-  and the pre-bleaching data. PyFRAP will automatically find the right file if you provide him with a list of strings that help him identify the right file based on the filename.
-  For now, we do not change any of them.
+  and the pre-bleaching data. PyFRAP will automatically find the right file if you provide him with a list of keywords that help him identify the right file based on the filename. 
+  So, for instance if your imaging data of the recovery process contains the word *recover*, then all tif files produced by this dialog will be sorted in the *recover* folder and be treated
+  as recovery data in the further process. For now, we do not change any of them.
 - Clean up afterwards: Clean up in the folder structure, i.e. delete all temporarily created files and folders.
 
-Now click *Build Embryo*. PyFRAP now calls Fiji (ImageJ) to export FRAP data from container files and sort them in the right folder structure. Your terminal might show you 
+Now click *Build Embryo*. PyFRAP now calls Fiji (ImageJ) to export FRAP data from the *.czi* files and sort them in the right folder structure. Your terminal might show you 
 output by Fiji. When PyFRAP is done, click *Done*.
 
 ### Step 3.2: The Embryo Dialog
@@ -208,7 +215,7 @@ carried out later. Choosing the right mesh size and properties is not straight-f
 
 ![meshSettings](img/firstSteps/09_meshSettings.png "Mesh settings.")
 
-For now we choose a mesh element size of 13. This should be dense enough to approximate the FRAP experiment good enough while keeping the mesh at a reasonable size.
+For now we choose a mesh element size of 17. This should be dense enough to approximate the FRAP experiment good enough while keeping the mesh at a reasonable size.
 
 We ignore all other fields and click done. Meshing will take a few seconds and in the end provide us with an output of the current mesh statistics in the PyFRAP terminal.
 
@@ -284,7 +291,8 @@ When both ROIs are added, we also need to tell PyFRAP which reaction kinetics it
 local minima during optimization, but for now we leave *x0(D) = 10*. 
 
 Moreover, we know that the degradation rate of Squint is roughly *0.0001 1/s* (Mueller, 2012). We can enter this information in the field *x0(degr)*. Since we did not select *Fit Degradation*, this value
-will be kept fix during the fitting progess.
+will be kept fix during the fitting progess. In general, if the parameter is fixed ( *Fit Production* or *Fit Degradation* unchecked), PyFRAP will use the values provided via *x0* as fixed. Otherwise,
+the values given in *x0* serve as initial guesses and are subsequently varied during the fitting progress.
 
 For the optimization method we choose *Contrained Nelder-Mead*. 
 

@@ -14,8 +14,8 @@ PyFRAP can be installed in multiple ways depending on the user's needs. Here we 
 - A detailed description on how to install all packages [manually](#long). These instructions are suitable for users who are familiar with Python and probably already have a working Python installation
   running. 
 
-In general we recommend using PyFRAP with Ubuntu Linux. 
-
+In general we recommend using PyFRAP with Ubuntu Linux, since PyFRAP proves to be the easiest to install and use under this OS.
+s
 ---
 
 ## Installing PyFRAP (short version) <a name="short"></a>
@@ -24,6 +24,8 @@ We provide an installation script for PyFRAP for each of the three major operati
 install PyFRAP using these scripts. This assumes that your computer does not have any specific python installations running. Moreover, it will automatically
 download Fiji and Gmsh. Note that the installation can take a while depending on the download speed of Gmsh and Fiji. Also note that to make use of some of 
 PyFRAP's meshing functionalities, you need to install and link openscad. For Linux users, openscad already gets installed using the following script.
+
+We recommend following the following steps carefully to guarentee a working PyFRAP installation.
 
 ### Linux
 
