@@ -1,5 +1,63 @@
-# Meshing and geometries in PyFRAP
+One of PyFRAP's strength is its flexibility with the experiment geometry. PyFRAP's geometry and meshing functionalities combined with Gmsh allow you to model pretty much any 
+two- and three-dimensional geometry. 
 
+Here we explain how to use make use of PyFRAP's geometrical capabilities. Some of PyFRAP's functionalities are integrated in PyFRAP's GUI. [Here](#GeoGUI) we explain how to make use of
+them. PyFRAP's python modules are more powerful. [Here](#GeoScript) we describe how to create and mesh geometries using PyFRAP as a scripted tool. 
+
+## A few words on geometries and meshing in PyFRAP
+
+PyFRAP uses Gmsh, a powerful meshing toolbox, as a backend for geometries and meshing. 
+
+### The general idea behind PyFRAP's geometry specification
+
+PyFRAP's geometries are defined in *.geo* files that follow Gmsh's notation. PyFRAP can read and write *.geo* files and load them into python objects for plotting and parameter 
+specification, however, ultimately, the file that specifies the final geometry is the one specified in the *.geo* file. If you want to learn more about this, please refer to [this](#GeoScript) 
+section. 
+
+### The general idea behind PyFRAP's mesh specification
+
+Even though PyFRAP has its own mesh class, the main property of the mesh are defined in the *.geo* file that also specifies the geometry. PyFRAP simply reads and writes this file and 
+then executes Gmsh on it. Please refer to [this](#GeoScript) section and the [Gmsh manual](http://gmsh.info/doc/texinfo/gmsh.html) for further information
+
+---
+
+# Meshing and geometries in PyFRAP's GUI <a name="GeoScript"></a>
+
+## Geometries
+
+PyFRAP's GUI offers multiple ways to specify your experiments geometries. The most simple way it so select one of the preset geometries:
+
+- zebrafishDomeStage: A zebrafish embryo at dome zebra
+- cylinder: A cylinder
+- cone: A frustum-like geometry
+- ball: A sphere.
+- custom: A custom geometry
+
+You can select between these presets under *Embryo -> Geometry -> Select Geometry*. For the first four geometries, PyFRAP comes with already written *.geo* files and dialogs that allow you 
+to easily edit these geometries via *Embryo -> Geometry -> Edit Geometry*. 
+
+![editGeo](img/meshing/editGeo.png "Edit geo.")
+
+However, you can always access and edit the *.geo* file directly via *Embryo -> Geometry -> Edit Geo File*. Please refer to the [Gmsh manual](http://gmsh.info/doc/texinfo/gmsh.html) 
+for instructions on how geometries are specified in *.geo* files.
+
+![editGeoFile](img/meshing/editGeoFile.png "edit geo file")
+
+## Meshing
+
+PyFRAP wraps some of Gmsh's meshing capabilities in the GUI. Having a good mesh is crucial for appropiate FRAP analysis with PyFRAP. All meshing options can be accessed in 
+*Simulation -> Mesh*. The options include:
+
+- Mesh Settings: Basic dialog for meshing, see also [FirstSteps](https://github.com/alexblaessle/PyFRAP/wiki/FirstSteps). 
+- Generate Mesh: Calls Gmsh on the current *.geo* file.
+- Refine mesh: Calls Gmsh with the *--refine* option, refining the mesh by mesh splitting.
+- Force mesh density: PyFRAP incrementally refines the mesh until the global mesh density reaches a limit.
+- Refine Mesh in ROI: Refines mesh in a given ROI.
+- Add boundary layer around ROI: Adds a boundary layer mesh around an ROI. 
+
+---
+
+# Meshing and geometries in PyFRAP using scripts <a name="GeoScript"></a>
 PyFRAP comes with various meshing methods and is able to make use of most of Gmsh's functionalities. The most important modules for this are
 
 * [``pyfrp_gmsh_module``](http://pyfrap.readthedocs.io/en/latest/pyfrp.modules.html#pyfrp-modules-pyfrp-gmsh-module-module): Low-level Gmsh functionalities such as running Gmsh itself.
