@@ -43,7 +43,7 @@ Analyzing FRAP data with PyFRAP is straight forward, however requires the user t
 3. Simulation: Peform a reference simulation of the FRAP experiment.
 4. Fitting: Fit the reference simulation by scaling to the analyzed image data.
 
-Here we go through a standard work flow using a sample FRAP dataset of an experiment with injected Squint-GFP mRNA in a living zebrafish embryo. The dataset can be obtained from [here](people.tuebingen.mpg.de/mueller-lab/downloads/FRAP-test-data.zip ).
+Here we go through a standard work flow using a sample FRAP dataset of an experiment with injected Squint-GFP mRNA in a living zebrafish embryo. The dataset can be obtained from [here](http://people.tuebingen.mpg.de/mueller-lab/downloads/FRAP-test-data.zip ).
 Download the test dataset and unzip it to the location of your preference. Make sure that you do not have any spaces in the filepath.
 
 ## Step 0: Know your data
