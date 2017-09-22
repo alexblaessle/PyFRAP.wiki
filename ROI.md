@@ -33,6 +33,16 @@ PyFRAP offers the quick creation of a default set of ROIs that were found optima
 PyFRAP also offers to create a minimal set of ROIs, that is, only *Slice*, *Bleached Square*, *Slice rim* and *Rim*. All ROI options including various ROI creation wizards 
 and an ROI manager can be found in the GUI under *Embryo -> ROIs*.
 
+## Creating ROIs
+
+### Creating ROIs using the PyFRAP GUI
+
+The PyFRAP GUI offers three different ways to create and edit ROIs: 
+
+- Create default ROIs: Simplest way to create a default set of ROIs.
+- Use ROI Wizard: Creates the same set of ROIs as *default ROIs*, but lets you choose their dimensions more exactly.
+- Use ROI Manager: Opens the ROI manager. The ROI Manager allows for the creation of arbitrary sets of ROIs. 
+
 ## What is saved in a ROI?
 
 ROIs mainly ontain:

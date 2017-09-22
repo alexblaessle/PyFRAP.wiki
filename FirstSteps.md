@@ -263,7 +263,7 @@ may take some time and requires experience and most of all knowledge of what you
 - Time stepping (linear/logarithmic)
 - Application of initial conditions (interpolation generally makes most sense)
 
-For our test dataset, we use a diffusion coefficient of *50* and  *3000 linear* simulation time steps.
+For our test dataset, we use a diffusion coefficient of *50* and  *1000 linear* simulation time steps.
 
 Pressing *Done* will launch the simulation. Depending on how fine your mesh is and how many steps you are doing, this can take again a few minutes.
 
@@ -295,7 +295,7 @@ When both ROIs are added, we also need to tell PyFRAP which reaction kinetics it
 *Fit Production*. Also, we select *Equalization* and *Fit Pinned* to account for an immobile fraction. It is good to try out different initial guesses for *D* to avoid getting stuck in 
 local minima during optimization, but for now we leave *x0(D) = 10*. 
 
-Moreover, we know that the degradation rate of Squint is roughly *0.0001 1/s* (Mueller, 2012). We can enter this information in the field *x0(degr)*. Since we did not select *Fit Degradation*, this value
+Moreover, we know that the degradation rate of Squint is roughly *0.0001 1/s* (Mueller, 2012). We can thus enter 0.0001 in the field *x0(degr)*. Since we did not select *Fit Degradation*, this value
 will be kept fix during the fitting progess. In general, if the parameter is fixed ( *Fit Production* or *Fit Degradation* unchecked), PyFRAP will use the values provided via *x0* as fixed. Otherwise,
 the values given in *x0* serve as initial guesses and are subsequently varied during the fitting progress.
 
@@ -303,24 +303,27 @@ For the optimization method we choose *Contrained Nelder-Mead*.
 
 ### Step 11.2: Pinning
 
-Pressing *Done* will start the fitting. Since we selected *fit pinned*, the pinning dialog will open. We are presented with a multitude of options, mainly
+Pressing *Done* will start the fitting. Since we selected *fit pinned*, the pinning dialog will open. We are presented with several options, mainly
 
 ![pinSettings](img/firstSteps/16_pinSettings.png "Select pinning options")
 
-- Use Min. Value for Background: Use the minimum value the background ROI for background substraction.
-- Use Max. Value for Normalization: Use the maximum value the norm ROI for normalization.
+- Use Min. Value for Background: Use the minimum value of the background ROI for background substraction.
+- Use Max. Value for Normalization: Use the maximum value of the norm ROI for normalization.
 - Show Debugging Output: Shows debugging output and plots.
 - ROI for Background Calculation: ROI used for background calculation. In our case this is *Bleached Square*. Note that this 
-  has nothing to do with background substraction during image analysis.
+  has nothing to do with background subtraction during image analysis.
 - ROI for Norm Calculation: ROI used for norm calculation. In our case this is *Slice*.
 - Switch Threshold: Threshold at which PyFRAP overwrites the pinning settings to avoid negative concentrations.
-- Pin simulation seperately: Use different pinning values for analysis and simulation.
+- Pin simulation separately: Use different pinning values for analysis and simulation.
 
 If you selected the default ROIs earlier, the default options set in this dialog will lead to good results for our test data. However, again, experience and knowledge of your FRAP experiment
-is key to a successful FRAP analysis.
+is key to successful FRAP analysis. 
 
-If we are done with fitting, go to *Fitting --> Print Results* to get a output of your FRAP results. The parameter *DOptMu* 
-describes the rate of diffusion obtained from your PyFRAP analysis. Going to *Plot Fit* will result in a plot like this:
+Click *Done*.
+
+If we are done with fitting, go to *Fitting --> Print fit results* to get a output of your FRAP results. The parameter *DOptMu* 
+describes the rate of diffusion in *um^2/s* obtained from your PyFRAP analysis. Going to *Fitting -> Plotting -> Plot Fit* will result in a plot like this:
 
 ![PyFRAPFitplot](img/firstSteps/17_fitPlotted.png  "PyFRAP GUI fit plot")
 
+You have now analyzed your first FRAP dataset with PyFRAP. For further information and advanced options, please refer to the [Wiki](Home).
