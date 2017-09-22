@@ -51,7 +51,7 @@ sudo ./install_linux.sh
 Even though OSX comes with a Python installation, we highly recommend using Anaconda instead. The following instructions only work with Anaconda. 
 
 1. Install Anaconda (Python version 2.7) as described [here](#Python).
-2. [Download](../master.zip) and unzip PyFRAP to your computer.
+2. [Download](../archive/master.zip) and unzip PyFRAP to your computer.
 3. In Finder, navigate to your PyFRAP folder.
 4. Double-click on *install_osx.command* (you might need to press *Control* meanwhile, or *allow apps from anywhere*, see [here](https://support.apple.com/kb/ph18657?locale=en_US)).
 5. Run PyFRAP by double-clicking *runPyFRAP.command* (you might need to press *Control* meanwhile, or *allow apps from anywhere*, see [here](https://support.apple.com/kb/ph18657?locale=en_US)).
