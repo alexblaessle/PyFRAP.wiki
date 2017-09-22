@@ -1,8 +1,8 @@
 ### General
 
-[What is FRAP?](Home#FRAP)
-[What is PyFRAP?](Home#PyFRAP)
-[What is this wiki for?](Home#whatfor)
+- [What is FRAP?](Home#FRAP)
+- [What is PyFRAP?](Home#PyFRAP)
+- [What is this wiki for?](Home#whatfor)
 
 ### Installation
 
