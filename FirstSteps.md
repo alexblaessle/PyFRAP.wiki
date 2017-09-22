@@ -23,7 +23,7 @@ can be slightly overwhelming. Here we explain the key aspects of the GUI:
 
 ![PyFRAPGUI](img/firstSteps/00_GUIhighlighted.png "PyFRAP GUI highlighted")
 	
-The PyFRAP GUI can be divided into 4 main parts:
+The PyFRAP GUI is divided into four main parts:
 
 - Highlighted in red on the left is the object bar. All currently loaded projects and experiments are listed here. This makes it easy to quickly 
   navigate between different experiments.
@@ -36,7 +36,7 @@ The PyFRAP GUI can be divided into 4 main parts:
 
 # Analyzing a FRAP dataset with PyFRAP <a name="analyze"></a>
 
-Analyzing FRAP data with PyFRAP is straight forward, however requires the user to follow an exact work flow. The PyFRAP standard work flow can be summarized in the following steps:
+Analyzing FRAP data with PyFRAP is straightforward, however requires the user to follow an exact work flow. The PyFRAP standard work flow can be summarized in the following steps:
 
 1. Setup project: Create the necessary PyFRAP data structure, tell PyFRAP where the image data is located and set all important parameters of the experiment.
 2. Image analysis: Analyze the image data.
@@ -48,8 +48,8 @@ Download the test dataset and unzip it to the location of your preference. Make 
 
 ## Step 0: Know your data
 
-This is probably the most crucial step and probably comes to no suprise that correct data analysis is largerly based on understanding the underlying data. Before you start analyzing data,
-make sure that you have a good idea on all known experimental aspects, such as
+This is the most crucial step, and correct data analysis is largely based on understanding the underlying data. Before you start analyzing data, 
+make sure that you have a good understanding of all known experimental aspects
 
 - Depth of imaging,
 - Possible underlying reaction kinetics,
@@ -63,17 +63,16 @@ It goes without saying that PyFRAP's analysis will be based on your knowledge an
 
 In this tutorial we use a FRAP dataset of the morphogen Squint attached to GFP in a living zebrafish embryo at dome stage. The Squint-GFP signal is produced from injected mRNA encoding the
 fusion protein. Since the FRAP experiment is conducted over 50 minutes, a decent portion of the recovery observed during the experiment stems from newly produced proteins during the experiment.
-Moreover, we know that the experiment is conducted in a dome stage zebrafish embryo at roughly 40 microns depth. We will mention when these details become important during the analysis progress 
-in the following tutorial.
+Moreover, we know that the experiment is conducted in a dome stage zebrafish embryo at roughly 40 microns depth. We will mention when these details become important during the analysis in the following tutorial.
 
 ## Step 1: Setup project
 
 PyFRAP comes with a hierarchical data structure. The root structure are *molecules*. *molecule* objects basically just collect
-FRAP experiments, so called *embryos*, and then allows you to do statistical comparisons between all included experiments. 
+FRAP experiments, called *embryos*, and then allows you to do statistical comparisons between all included experiments. 
 
 To create a molecule, go to *File --> New Molecule*. You will then be asked to give your molecule a name, such as "sqtGFP_50pg_zebrafish".
 
-## Step 2: Launching the PyFRAP wizard.
+## Step 2: Launching the PyFRAP wizard
 
 Now that we have created a new project, we can add a new experiment. If you are using PyFRAP for the first time, we highly recommend using
 the *PyFRAP wizard*. This wizard will guide you through setting up a proper FRAP analysis, to the actual analysis, simulation and
@@ -90,13 +89,13 @@ The first dialog that appears lets you choose between two options:
 
 ![dataSelection](img/firstSteps/01_dataSelection.png "Data type selection")
 
-Our test dataset is still *.czi* files, so we will select the first option. This will launch the following dialog:
+Our test dataset is in the .czi format, so we will select the first option. This will launch the following dialog:
 
 ![microscopeExtraction](img/firstSteps/02_microscopeExtraction.png "Data extraction")
 
 The dialog has the following fields:
 
-- Name: Name of the embryo (your dataset), here we type something like *sqtGFP_embryo1*
+- Name: Name of the embryo (your dataset); for the test data, type the base name 20170608_FRAP_sqt-GFP_embryo1
 - Data Filetype: This is the type of data. We will select *.czi* files. **You have to do this before you select *Data Folder* **.
 - Data Folder: This is the location of your data, e.g. the folder containing your *.czi* files. Click on *Change* to navigate there.
 - Destination Folder: PyFRAP will automatically create a folder structure in a given folder. By default, it will use the same folder as *Data Folder* for it. For now, we do not change this.
@@ -136,13 +135,14 @@ When you are done with adjusting all settings, click *Done*.
 ## Step 4:  Setup Geometry
 
 One of PyFRAP's strengths is that it allows analyzing FRAP experiments in complex 3D geometries. PyFRAP comes with a few 
-presets, but is not limited to these. For custom geometries and more fancy geometry editing, please refer to [https://github.com/alexblaessle/PyFRAP/wiki/Meshing](here).
+presets, but is not limited to these. For custom geometries and more fancy geometry editing, please refer to [Meshing](here).
 
 ### Step 4.1: Select Geometry
 
 ![Select Geometry](img/firstSteps/04_selectGeometry.png "Select Geometry")
 
 A new dialog pops up and lets you select between different geometry presets. Since the sample dataset was conducted in a zebrafish embryo at dome stage, we choose the *zebraFishDomeStage*. 
+Click *Done*.
 
 ### Step 4.2 Edit Geometry
 
@@ -163,11 +163,13 @@ PyFRAP then automatically computes the dome geometry. For details, please have a
 
 ![editGeo](img/firstSteps/05_editDome.png "Edit dome geometry.")
 
+Click *Done*.
+
 ## Step 5: Setup ROIs
 
 PyFRAP allows you to define arbitrary ROIs in which you can evaluate the intensities of the experiment both in the image analysis and 
 simulation. PyFRAP comes with different wizards that allow you to setup different default sets of ROIs. If you want to read more about ROIs,
-please refer to the [ROIs](https://github.com/alexblaessle/PyFRAP/wiki/ROI) section. 
+please refer to the [ROIs](ROI) section. 
 
 After you have created the embryo's geometry, a new dialog will pop up presenting you with three options of ROI creation. 
 
@@ -175,14 +177,14 @@ After you have created the embryo's geometry, a new dialog will pop up presentin
 
 The three options are
 
-- Use default ROIs: Simplest way to create a default set of ROIs.
+- Create default ROIs: Simplest way to create a default set of ROIs.
 - Use ROI Wizard: Creates the same set of ROIs as *default ROIs*, but lets you choose their dimensions more exactly.
 - Use ROI Manager: Opens the ROI manager. The ROI Manager allows for the creation of arbitrary sets of ROIs. 
 
-Please refer to the  [ROIs](https://github.com/alexblaessle/PyFRAP/wiki/ROI) section for more detail about the three options. Note that you can add, remove and edit all ROIs
+Please refer to the  [ROIs](ROI) section for more detail about the three options. Note that you can add, remove and edit all ROIs
 later using the ROI Manager. 
 
-For now, we choose *Use default ROIs*. This opens a new dialog showing the first post-bleach image of our dataset. 
+For now, we choose *Create default ROIs*. This opens a new dialog showing the first post-bleach image of our dataset. 
 
 ![defaultROIs](img/firstSteps/07_defaultROIs.png "Users can create ROIs by selecting center and radius of embryo.")
 
@@ -196,7 +198,7 @@ When clicking *done*, this will create a set of ROIs. The three most important o
 - Bleached ROI: The ROI covering the bleached zone.
 - rim: A rim at the edge of the embryo, allowing PyFRAP to estimate the "rim concentration".
 
-For more details about these ROIs, please refer to the [ROIs](https://github.com/alexblaessle/PyFRAP/wiki/ROI) section.
+For more details about these ROIs, please refer to the [ROIs](ROI) section.
 
 ## Step 6: Adjusting the geometry
 
@@ -206,20 +208,21 @@ from the previously defined ROIs.
 
 ![grabFromROI](img/firstSteps/08_grabFromROI.png "Users can grab geometry parameters directly from ROIs.")
 
-By clicking on *Grab from ROI* and selecting *Slice* we  tell PyFRAP to use the center and radius of the *Slice* for the computation of the overall geometry.
+By clicking once each on the two buttons *Grab from ROI* and selecting *Slice* each time, we tell PyFRAP to use the center and radius of the *Slice* for the computation of the overall geometry.
+
+Click Done.
 
 ## Step 7: Mesh settings
 
 The next step is generating a mesh. Meshes are necessary to discretize the 3-dimensional space for the reaction-diffusion simulations
-carried out later. Choosing the right mesh size and properties is not straight-forward and will require experience. If the mesh is too coarse ( *volSize* too high), 
-PyFRAP's simulation will not accurately represent the FRAP experiment and probably contain multiple numerical errors. In principle, there is no such thing as a too dense
-mesh, however, the denser the mesh, the longer the simulation will take and, depending on the computer you are running PyFRAP with, actually crash. 
+carried out later. Choosing the right mesh size and properties is not straightforward and will require experience. If the mesh is too coarse ( *volSize* too high), 
+PyFRAP's simulation will not accurately represent the FRAP experiment and probably contain multiple numerical errors. In principle, there is no such thing as a too dense mesh - however, the denser the mesh, the longer the simulation will take and, depending on the computer you are running PyFRAP with, eventually crash. 
 
 ![meshSettings](img/firstSteps/09_meshSettings.png "Mesh settings.")
 
-For now we choose a mesh element size of 17. This should be dense enough to approximate the FRAP experiment good enough while keeping the mesh at a reasonable size.
+For now we choose a mesh element size of 17. This should be dense enough to approximate the FRAP experiment well while keeping the mesh at a reasonable size.
 
-We ignore all other fields and click done. Meshing will take a few seconds and in the end provide us with an output of the current mesh statistics in the PyFRAP terminal.
+WWe ignore all other fields and click *Done*. Meshing will take a few seconds and in the end provide us with an output of the current mesh statistics in the PyFRAP terminal.
 
 ## Step 8: ROI indexing
 
@@ -228,7 +231,7 @@ which nodes in the mesh are lying within the specified ROIs. This can take a few
 
 ## Step 9: Image analysis
 
-PyFRAP offers a bunch of different ways how to analyze FRAP image data, such as
+PyFRAP offers several methods to correct imaging artifacts for FRAP  image data, such as
 
 - Gaussian/Median Filter for smoothing/denoising
 - Imaging irregularity correction via prebleach image or flattening dataset
@@ -237,9 +240,9 @@ PyFRAP offers a bunch of different ways how to analyze FRAP image data, such as
 
 ![PyFRAPAnalysisSettings](img/firstSteps/10_analysisSettings.png "PyFRAP GUI analysis settings")
 
-Since our dataset does not seem to undergo uneven imaging, we will only apply a median filter with radius 5 to denoise and smoothen our dataset to avoid
+Since our dataset does not suffer from uneven imaging, we will only apply a median filter with radius 5 to denoise and smoothen our dataset to avoid
 numerical singularities during the simulation step. If you want to know more about the analysis options and its applications and implications, please refer
-to our original publication or the [analysis](https://github.com/alexblaessle/PyFRAP/wiki/Analysis) section.
+to our original publication or the [analysis](Analysis) section.
 
 Pressing *Done* will launch the image analysis. Depending on the amount of images being analyzed and the number of manipluations applied,
 this can take up to a few minutes. 
@@ -256,9 +259,9 @@ may take some time and requires experience and most of all knowledge of what you
 - Diffusion rate D (px^2/s)
 - Production (keep at 0.)
 - Degradation (keep at 0.)
-- Number of simulation steps (keep it at least roughly 5 times more than the number of images you have.) 
+- Number of simulation steps (keep it at least roughly 5 times more than the number of images you have) 
 - Time stepping (linear/logarithmic)
-- Application of initial conditions (Interpolation generally makes most sense)
+- Application of initial conditions (interpolation generally makes most sense)
 
 For our test dataset, we use a diffusion coefficient of *50* and  *3000 linear* simulation time steps.
 
