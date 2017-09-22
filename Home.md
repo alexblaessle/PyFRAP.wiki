@@ -1,6 +1,6 @@
 # Welcome to the PyFRAP wiki!
 
-## What is FRAP?
+## What is FRAP? <a name="FRAP"></a>
 
 Fluorescence Recovery After Photobleaching (FRAP) is a microscopy-based technique for measuring protein mobility. A fluorescent
 sample is getting exposed to a high-intensity pulse in subset ROI of the sample, bleaching the fluorescence of the molecules within
@@ -9,12 +9,17 @@ compute the rate of diffusion underlying this recovery.
 
 ![FRAP_explanation](https://github.com/alexblaessle/PyFRAP/wiki/img/home/frap.png "FRAP explanation")
 
-## What is PyFRAP?
+## What is PyFRAP? <a name="PyFRAP"></a>
 
-PyFRAP is a Python based FRAP analysis tool box including the following features:
+Fluorescence Recovery After Photobleaching (FRAP) is a common way to assess molecular diffusion. PyFRAP is a novel simulation-based analysis software
+that makes use of PDE simulations to analyze FRAP experiments in 3D geometries. It uses the first post-bleach image as initial condition, making assumptions 
+about the underlying initial conditions obsolete. PyFRAP can fit different reaction-diffusion models to FRAP data, providing quantitative information about
+effective diffusion.
+
+PyFRAP comes with a full image analysis and simulation toolbox. In particular, PyFRAP can
 
 - Import FRAP datasets from timelapse experiments and analyze image data with various options such as
-	+ various filters
+	+ image filters
 	+ background substraction
 	+ illumination correction
 - Simulate the FRAP experiment with exact interpolated initial conditions
@@ -23,7 +28,7 @@ PyFRAP is a Python based FRAP analysis tool box including the following features
 - Hierarchical data structure making data exchange/sharing easy
 - Comprehensive GUI, making almost all PyFRAP tools available
 
-## What is this wiki for?
+## What is this wiki for? <a name="whatfor"></a>
 
 In this wiki we explain how to
 
@@ -33,7 +38,7 @@ In this wiki we explain how to
 - Use PyFRAP's ROI definition tool to define arbitrary [ROIs](https://github.com/alexblaessle/PyFRAP/wiki/ROI),
 - Use PyFRAP's meshing capabilities to optimize your tetrahedral [mesh](https://github.com/alexblaessle/PyFRAP/wiki/Meshing) to obtain optimal simulation results and construct geometries in PyFRAP. 
 
-## Help?
+## Help? <a name="help"></a>
 
 Need help? Found a bug? Want to more about PyFRAP, FRAP? Don't hesitate to message <ablaessle@tue.mpg.de> or use the [issue tracking system](https://github.com/alexblaessle/PyFRAP/issues).
 

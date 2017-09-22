@@ -1,4 +1,8 @@
-[Home](Home)
+### General
+
+[What is FRAP?](Home#FRAP)
+[What is PyFRAP?](Home#PyFRAP)
+[What is this wiki for?](Home#whatfor)
 
 ### Installation
 
@@ -24,6 +28,10 @@
 
 - [How to write a simple analysis script](Scripting)
 
+### Help
+
+- [Need help?](Home#help)
+- [Issue tracking system](../issues)
 
 
 
