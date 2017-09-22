@@ -55,7 +55,7 @@ Even though OSX comes with a Python installation, we highly recommend using Anac
 3. In Finder, navigate to your PyFRAP folder.
 4. Double-click on *install_osx.command* (you might need to press *Control* meanwhile, or *allow apps from anywhere*, see [here](https://support.apple.com/kb/ph18657?locale=en_US)).
 5. Run PyFRAP by double-clicking *runPyFRAP.command* (you might need to press *Control* meanwhile, or *allow apps from anywhere*, see [here](https://support.apple.com/kb/ph18657?locale=en_US)).
-6. You can now run PyFRAP and analyze FRAP experiments. A tutorial on how to use PyFRAP's GUI to do so can be found [here](FirstSteps.md)
+6. You can now run PyFRAP and analyze FRAP experiments. A tutorial on how to use PyFRAP's GUI to do so can be found [here](FirstSteps)
 
 
 Optional: If you want to use some of PyFRAP's more complicated meshing options, you will need to install openscad. 
