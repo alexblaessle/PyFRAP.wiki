@@ -12,6 +12,20 @@
 - [PyFRAP GUI overview](FirstSteps#peek)
 - [Analysis tutorial](FirstSteps#analyze)
 
+### Understanding PyFRAP
+
+- [ROIs](ROI)
+- [Geometries and Meshing](Meshing)
+- [Analysis](Analysis)
+- [Simulation](Simulation)
+- [Fitting](Fitting)
+
+### Scripting PyFRAP
+
+- [How to write a simple analysis script](Scripting)
+
+
+
 
 
 
