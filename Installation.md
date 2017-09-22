@@ -15,7 +15,7 @@ PyFRAP can be installed in multiple ways depending on the user's needs. Here we 
   running. 
 
 In general we recommend using PyFRAP with Ubuntu Linux, since PyFRAP proves to be the easiest to install and use under this OS.
-s
+
 ---
 
 ## Installing PyFRAP (short version) <a name="short"></a>
@@ -25,7 +25,7 @@ install PyFRAP using these scripts. This assumes that your computer does not hav
 download Fiji and Gmsh. Note that the installation can take a while depending on the download speed of Gmsh and Fiji. Also note that to make use of some of 
 PyFRAP's meshing functionalities, you need to install and link openscad. For Linux users, openscad already gets installed using the following script.
 
-We recommend following the following steps carefully to guarentee a working PyFRAP installation.
+It is important to execute the following steps exactly as described to guarentee a working PyFRAP installation. 
 
 ### Linux
 
@@ -55,6 +55,8 @@ Even though OSX comes with a Python installation, we highly recommend using Anac
 3. In Finder, navigate to your PyFRAP folder.
 4. Double-click on *install_osx.command* (you might need to press *Control* meanwhile, or *allow apps from anywhere*, see [here](https://support.apple.com/kb/ph18657?locale=en_US)).
 5. Run PyFRAP by double-clicking *runPyFRAP.command* (you might need to press *Control* meanwhile, or *allow apps from anywhere*, see [here](https://support.apple.com/kb/ph18657?locale=en_US)).
+6. You can now run PyFRAP and analyze FRAP experiments. A tutorial on how to use PyFRAP's GUI to do so can be found [here](FirstSteps.md)
+
 
 Optional: If you want to use some of PyFRAP's more complicated meshing options, you will need to install openscad. 
 
