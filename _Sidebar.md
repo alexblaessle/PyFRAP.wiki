@@ -8,6 +8,9 @@
 
 - [General installation instructions](Installation) 
 - [Easy installation instructions using scripts](InstallationScripts)
+
+#### Advanced
+
 - [Advanced installation instructions using scripts](InstallationAdvanced)
 
 ### Tutorial

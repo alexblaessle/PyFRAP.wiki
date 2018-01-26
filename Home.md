@@ -19,7 +19,7 @@ PyFRAP comes with a full image analysis and simulation toolbox. In particular, P
 
 - Import FRAP datasets from timelapse experiments and analyze image data with various options such as
 	+ image filters
-	+ background substraction
+	+ background subtraction
 	+ illumination correction
 - Simulate the FRAP experiment with exact interpolated initial conditions
 - Fit simulated experiment to analyzed data and extract diffusion coefficient
@@ -39,7 +39,7 @@ In this wiki we explain how to
 
 ## Help? <a name="help"></a>
 
-Need help? Found a bug? Want to more about PyFRAP, FRAP? Don't hesitate to message <ablaessle@tue.mpg.de> or use the [issue tracking system](https://github.com/alexblaessle/PyFRAP/issues).
+Need help? Found a bug? Want to more about PyFRAP, FRAP? Don't hesitate to message <alexander.blaessle@gmail.com> or use the [issue tracking system](https://github.com/alexblaessle/PyFRAP/issues).
 
 
 
