@@ -1,62 +1,38 @@
-## Installing PyFRAP (advanced version) <a name="long"></a>
+## Advanced installation instructions
 
-If you have *setuptools* installed, you can install PyFRAP via:
+Here we describe how to install PyFRAP for custom installations for the three major operating systems
 
-	python setup.py install --user
+	* [Linux](#Linux)
+	* [OSX](#OSX)
+	* [Windows](#Windows)
+
 	
-We highly recommend installing with the *--user* option, since PyFRAP needs to read/write data files in the installation folder. 
-In some cases, this might lead to file permission issues. 
-
-### Installing external packages automatically
-
-PyFRAP installation can automatically download and install Gmsh and Fiji when executing *setup.py* and automatically link the two executables with
-PyFRAP. For this to work, you need to install [*wget*](https://pypi.python.org/pypi/wget). To install *wget*, type
-
-	pip install wget
 	
-or if you use the *Ananconda* distribution
+### Linux <a name="Linux"></a>	
 
-	conda install pywget
+Generally, all Linux distributions come with a proper installation of Python2.7, so installing it will not be required. 
 
-#### Obtaining Gmsh   <a name="Gmsh"></a>
-
-PyFRAP relies heavily on [Gmsh](http://gmsh.info/) for its generation of finite element meshes that are used for PDE 
-simulations. If you want Gmsh to be installed automatically, expand your installation command by the *--gmsh* flag:
-
-	python setup.py install --user --gmsh
-
-#### Obtaining Fiji   <a name="Fiji"></a>
-
-[Fiji](http://www.fiji.sc/) is a image processing package wrapping *ImageJ* with tons of useful plugins and scripts. PyFRAP uses it 
-mostly to handle microscope image formats. If you want Fiji to be installed with PyFRAP automatically, expand your installation command by the *--gmsh* flag:
-
-	python setup.py install --user --fiji
-
-#### Want to know more?
-
-If you are interested about details of the `setup.py` and want to learn more about all the options, check out the PyFRAP `setup.py` 
-[API](http://pyfrap.readthedocs.org/en/latest/setup.html) .
-	
-## Manual installation of packages in custom build <a name="custom"></a>
-
-PyFRAP relies on a bunch of non-standard python packages. Here we describe how to install them for all three major OSs.
-
-### Linux
-
-Generally, all Linux distributions come with a proper installation of Python2.7, so installing it will not be required.
 If you are using a Debian-based Linux distribution such as Ubuntu, most of the packages that PyFRAP requires are in the package
 manager. So to install them, type (you will need *sudo* rights):
 	
-	sudo apt-get install python-numpy
-	sudo apt-get install python-scipy
-	sudo apt-get install python-matplotlib
+	
 	sudo apt-get install python-qt4
-	sudo apt-get install python-skimage
 	sudo apt-get install python-vtk
+	sudo apt-get install default-jdk
+	sudo apt-get install default-jre
+
+The PDE solver FiPy needs some packages to be installed prior to installation to run some tests, so we install 
+*matplotlib* first via
+
+	pip install matplotlib
 	
-Installation instruction for all remaining packages can be found [here](#necessary).	
-	
-### OSX	
+You can then install PyFRAP using
+
+	pip install pyfrp
+
+This installation will automatically download *Gmsh* and link it to your PyFRAP installation.
+
+### OSX	<a name="OSX"></a>	
 	
 Even though OSX comes with a native Python2.7 installation, we do not recommend using it. Either use *Anaconda* , see [here](Installation#Python) ,
 or *homebrew*, a great package manager for OSX. A good installation guide for Python via *homebrew* can be found 
@@ -217,4 +193,102 @@ for mesh plots. It can be installed via
 
 If you are not using *Anaconda*, look to the OS specific installation instructions on how to install *vtk*.
 
+### Installing PyFRAP in a virtual environment
 
+
+It is good practice to use *virtual environments* to not temper with the system-wide python installation. A good
+guide on how to setup a *virtualenv* can be found [here](http://docs.python-guide.org/en/latest/dev/virtualenvs/).
+We will use a simple *virtualenv* setup to install PyFRAP. Since setting up PyFRAP up in a *virtualenv* 
+needs some OS-specific preparations, we lead you through the setup for each OS speparately.
+
+#### Setting up PyFRAP in a virtual environment in Linux
+
+PyFRAP relies on a few packages that cannot be installed in a *virtualenv*, such as *PyQT4* and *vtk*. To install 
+these packages system-wide, type
+
+	sudo apt-get install python-qt4
+	sudo apt-get install python-vtk
+
+
+Moreover, PyFRAP uses *python-bioformats* to read microscope image data. This package is a wrapper of the [OME bioformats](http://www.openmicroscopy.org/bio-formats/)
+package written in Java and thus needs a *javabridge* to run. This requires a working java installation. If you already
+have a version of Java/JRE installed, ignore the following commands. Otherwise, type
+
+	sudo apt-get install default-jdk
+	sudo apt-get install default-jre
+	
+to install the default Java/JRE version on your system.
+
+You can now switch to your *virtualenv* via
+
+	source your_project/bin/activate
+
+We now need to link the installation of *PyQT4* and *vtk* to your *virtualenv*. via
+
+	pip install vext.vtk
+	pip install vext.pyqt4
+	
+Now, we install 
+	
+	pip install matplotlib
+	pip install pyfrp
+
+PyFRAP should be running now.
+
+#### Setting up PyFRAP in a virtual environment in Windows
+
+PyFRAP uses *python-bioformats* to read microscope image data. This package is a wrapper of the [OME bioformats](http://www.openmicroscopy.org/bio-formats/)
+package written in Java and thus needs a *javabridge* to run. This requires a working java installation. If you already
+have a version of Java/JRE installed, ignore the following instructions. Go [here](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html)
+to download and install the Java Development Kit (JDK). Compiling *javabridge* also requires the *Microsoft Visual C++ Compiler for Python 2.7*. 
+You can download and install it from [here](https://www.microsoft.com/en-us/download/details.aspx?id=44266).
+
+You can now switch to your *virtualenv* via
+
+	your_project/Scripts/activate
+	
+The installation of the current version (0.13.0) of *scikit-image* fails due to a missing header file. We thus
+need to install the previous version via
+
+	pip install scikit-image==0.12.0
+	
+Now, we install 
+	
+	pip install matplotlib
+	pip install pyfrp
+	
+PyFRAP should be running now.	
+	
+## PyFRAP's setup.py <a name="setup.py"></a>
+
+Here we explain how to install PyFRAP manually using *setuptools*.
+
+If you have *setuptools* installed, you can install PyFRAP via:
+
+	python setup.py install --user
+	
+We highly recommend installing with the *--user* option, since PyFRAP needs to read/write data files in the installation folder. 
+In some cases, this might lead to file permission issues. 
+
+### Obtaining Gmsh  <a name="Gmsh"></a>
+
+PyFRAP relies heavily on [Gmsh](http://gmsh.info/) for its generation of finite volume meshes that are used for PDE 
+simulations. If you install PyFRAP using *pip* or *setuptools*, *Gmsh* is installed automatically. If you have
+your own installation of *Gmsh* running and do not want PyFRAP to install *Gmsh*, expand your installation command by the *--noGmsh* flag:
+
+	python setup.py install --user --noGmsh
+
+### Want to know more?
+
+If you are interested about details of the `setup.py` and want to learn more about all the options, check out the PyFRAP `setup.py` 
+[API](http://pyfrap.readthedocs.org/en/latest/setup.html) .
+
+<!--#### Obtaining Fiji   <a name="Fiji"></a>
+
+[Fiji](http://www.fiji.sc/) is a image processing package wrapping *ImageJ* with tons of useful plugins and scripts. PyFRAP uses it 
+mostly to handle microscope image formats. If you want Fiji to be installed with PyFRAP automatically, expand your installation command by the *--fiji* flag:
+
+	python setup.py install --user --fiji-->
+
+
+	
