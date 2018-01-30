@@ -2,11 +2,9 @@
 
 Here we describe how to install PyFRAP for custom installations for the three major operating systems
 
-	* [Linux](#Linux)
-	* [OSX](#OSX)
-	* [Windows](#Windows)
-
-	
+* [Linux](#Linux)
+* [OSX](#OSX)
+* [Windows](#Windows)
 	
 ### Linux <a name="Linux"></a>	
 
@@ -49,7 +47,7 @@ Your output should be
 
 Now we can install all other packages using either homebrew or pip. 
 
-#### PyQT
+#### PyQT <a name="OSXPyQt"></a>	
 
 For PyFRAP's GUI, download and install PyQT4 and SIP by typing into the Terminal
 	
@@ -94,12 +92,14 @@ is corrupted in pip (might change in the next update), so building it from sourc
 latest version of pysparse. Unpack the downloaded file and go to the folder containing the unpacked files by typing
 
 	cd path/to/unpacked_files
+	
 Build the pyparse package by typing 
+
 	python setup.py install
 
 Installation instructions for all additionally necessary packages can be found [here](#necessary)
 
-#### Vtk
+#### Vtk <a name="OSXVTK"></a>	
 
 If you are using *Anaconda*, you should look [here](#vtk). If not, use
 
@@ -178,13 +178,6 @@ filters. It can be installed via
 
 	pip install -U scikit-image
 
-### meshio <a name="meshio"></a>
-
-[*meshio*](https://pypi.python.org/pypi/meshio) is a neat little package being able to convert between mesh formats. PyFRAP uses it to convert Gmsh files into *.vtk* files
-for mesh plots. It can be installed via
-
-	pip install meshio
-
 ### vtk <a name="vtk"></a>
 
 [*vtk*](http://www.vtk.org/download/) is a visualization toolkit used by PyFRAP to draw meshes. If you are using *Anaconda*, type
@@ -208,7 +201,6 @@ these packages system-wide, type
 
 	sudo apt-get install python-qt4
 	sudo apt-get install python-vtk
-
 
 Moreover, PyFRAP uses *python-bioformats* to read microscope image data. This package is a wrapper of the [OME bioformats](http://www.openmicroscopy.org/bio-formats/)
 package written in Java and thus needs a *javabridge* to run. This requires a working java installation. If you already
@@ -252,6 +244,30 @@ need to install the previous version via
 
 	pip install scikit-image==0.12.0
 	
+Now, we install 
+	
+	pip install matplotlib
+	pip install pyfrp
+	
+PyFRAP should be running now.	
+
+#### Setting up PyFRAP in a virtual environment in OSX
+
+PyFRAP uses *python-bioformats* to read microscope image data. This package is a wrapper of the [OME bioformats](http://www.openmicroscopy.org/bio-formats/)
+package written in Java and thus needs a *javabridge* to run. This requires a working java installation. If you already
+have a version of Java/JRE installed, ignore the following instructions. Go [here](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html)
+to download and install the Java Development Kit (JDK). Compiling *javabridge* also requires the *Microsoft Visual C++ Compiler for Python 2.7*. 
+You can download and install it from [here](https://www.microsoft.com/en-us/download/details.aspx?id=44266).
+
+Installing PyQt4 and vtk into a *virtualenv* is quite cumbersome in OSX. It is easier to install these packages
+as described [here](#OSXPyQt) and [here](#OSXVTK) and then create a *virtualenv* via
+
+	virtualenv --system-site-packages your_project 
+
+You can now switch to your *virtualenv* via
+
+	source your_project/bin/activate
+		
 Now, we install 
 	
 	pip install matplotlib
