@@ -5,7 +5,13 @@ Here we describe how to install PyFRAP for custom installations for the three ma
 * [Linux](#Linux)
 * [OSX](#OSX)
 * [Windows](#Windows)
-	
+
+We also descri
+
+Moreover, we describe how to setup PyFRAP in [virtual environment](#VE). 
+
+PyFRAP can also be installed using *setuptools*. Details about different command line options can be found [here](#setup).
+
 ### Linux <a name="Linux"></a>	
 
 Generally, all Linux distributions come with a proper installation of Python2.7, so installing it will not be required. 
@@ -55,36 +61,25 @@ For PyFRAP's GUI, download and install PyQT4 and SIP by typing into the Terminal
 	brew install pyqt
 	brew linkapps
 
-#### Numpy / Scipy	
+#### Vtk <a name="OSXVTK"></a>	
+
+If you are using *Anaconda*, you should look [here](#vtk). If not, use
+
+	brew install --with-python --with-qt vtk7
+
+#### PyFRAP <a name="OSXPyFRAP"></a>	
 	
-Numpy is the main numerical python library. Download and install it by typing into the Terminal
+The PDE solver FiPy needs some packages to be installed prior to installation to run some tests, so we install 
+*matplotlib* first via
+
+	pip install matplotlib
 	
-	pip install cython
-	pip install nose
-	brew install numpy 
-	brew link numpy
+You can then install PyFRAP using
 
-Sometimes NumPy can also be found by typing into the Terminal
+	pip install pyfrp
 
-	brew install homebrew/python/numpy
-	brew link numpy
-
-Download and install SciPy by typing into the Terminal
-
-	pip install scipy
-
-or 
-
-	brew install scipy
-
-#### Matplotlib	
+This installation will automatically download *Gmsh* and link it to your PyFRAP installation.
 	
-Download and install Matplotlib by typing into the Terminal
-
-	pip install python-dateutil
-	pip install pyparsing 
-	brew install matplotlib
-
 #### Pysparse
 
 For a better performance during the FRAP simulations we recommend using the *pysparse* package. Currently it seems that this package
@@ -99,13 +94,8 @@ Build the pyparse package by typing
 
 Installation instructions for all additionally necessary packages can be found [here](#necessary)
 
-#### Vtk <a name="OSXVTK"></a>	
 
-If you are using *Anaconda*, you should look [here](#vtk). If not, use
-
-	brew install --with-python --with-qt vtk7
-
-### Windows	
+### Windows <a name="Windows"></a>
 
 Windows is not shipped with any version of Python2.7. Hence you must install it either using [Anaconda](Installation#Python) (recommended), or
 install Python and all packages manually. Most of the packages come with installers, however some packages might need some powershell
@@ -137,7 +127,7 @@ following links. However, we recommend using *scipy-stack*:
 All packages on [http://www.lfd.uci.edu/~gohlke/pythonlibs](http://www.lfd.uci.edu/~gohlke/pythonlibs) are provided as
 wheel (.whl) format. To install a wheel package, type 
 
-	pip install wheelpackage . whl
+	pip install wheelpackage.whl
 
 #### Scikit-image
 	
@@ -163,31 +153,15 @@ to:
 
 Download and install the current version of [vtk](http://www.lfd.uci.edu/~gohlke/pythonlibs/#vtk).
 
-## Manual installation of necessary packages <a name="necessary"></a>	
+#### PyFRAP
 
-### FiPy  <a name="fipy"></a>
+You can now install PyFRAP using
 
-[*FiPy*](http://www.ctcms.nist.gov/fipy/index.html) is a Python based PDE simulation toolbox. FiPy can be found in the Python Package index ( *pip* ) and thus installed via
-
-	pip install fipy
-
-### Scikit image <a name="skimage"></a>
-
-[*Scikit image*](http://scikit-image.org/) is a image manipulation library based on *scipy*. PyFRAP uses it to load image data and apply denoising and smoothening 
-filters. It can be installed via
-
-	pip install -U scikit-image
-
-### vtk <a name="vtk"></a>
-
-[*vtk*](http://www.vtk.org/download/) is a visualization toolkit used by PyFRAP to draw meshes. If you are using *Anaconda*, type
-
-	conda install -c https://conda.anaconda.org/anaconda vtk
-
-If you are not using *Anaconda*, look to the OS specific installation instructions on how to install *vtk*.
-
-### Installing PyFRAP in a virtual environment
-
+	pip install pyfrp
+	
+PyFRAP should be running now.	
+	
+### Installing PyFRAP in a virtual environment <a name="VE"></a>
 
 It is good practice to use *virtual environments* to not temper with the system-wide python installation. A good
 guide on how to setup a *virtualenv* can be found [here](http://docs.python-guide.org/en/latest/dev/virtualenvs/).
@@ -275,7 +249,7 @@ Now, we install
 	
 PyFRAP should be running now.	
 	
-## PyFRAP's setup.py <a name="setup.py"></a>
+## PyFRAP's setup.py <a name="setup"></a>
 
 Here we explain how to install PyFRAP manually using *setuptools*.
 
